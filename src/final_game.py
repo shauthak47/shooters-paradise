@@ -13,7 +13,9 @@ class DemoGame:
         self.image = pygame.surface.Surface([100,100])
         self.image.fill((255,255,255))
 
-        pygame.draw.rect(self.image, (255,255,255), pygame.Rect(640, 360, 100, 100))
+        pygame.draw.rect(self.image, (255,255,255), pygame.Rect(0, 0, 100, 100))
+
+        self.rect = self.image.get_rect()
         # Initialize PyGame
         pygame.init()
         self.screen = pygame.display.set_mode(screen_size)
@@ -28,6 +30,7 @@ class DemoGame:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
+        pygame.draw.rect(self.image, (255, 255, 255), pygame.Rect(0, 0, 100, 100))
     def run(self):
         while True:
             self.loop()
