@@ -30,15 +30,19 @@ class DemoGame:
             if event.type == pygame.QUIT:
                 pygame.quit()
             if event.type == pygame.KEYDOWN:
+                bullets = []
                 if event.key == pygame.K_SPACE:
-
+                    bullet_x = self.player_x
+                    bullet_y = self.player_y
+                    bullets.append(pygame.Rect(bullet_x, bullet_y, 5, 7))
+                
 
         keys = pygame.key.get_pressed()
         if keys[pygame.K_LEFT] and self.player_x > 0:
             self.player_x -= self.player_speed
         if keys[pygame.K_RIGHT] and self.player_x < self.width - self.player_width:
             self.player_x += self.player_speed
-        
+
         self.screen.fill((0, 0, 0))
         pygame.draw.rect(self.screen, (255, 255, 255), (self.player_x, self.player_y, self.player_width, self.player_height))
         pygame.display.flip()
