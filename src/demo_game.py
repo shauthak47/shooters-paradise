@@ -16,7 +16,7 @@ class DemoGame:
         # Initialize PyGame
         pygame.init()
         self.screen = pygame.display.set_mode(screen_size)
-        pygame.display.set_caption("My First Game")
+        pygame.display.set_caption("Shooter's Paradise")
 
         # Define a few colors
         self.white = (255, 255, 255)
