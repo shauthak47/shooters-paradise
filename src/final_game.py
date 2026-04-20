@@ -35,7 +35,7 @@ class DemoGame:
             if event.type == pygame.QUIT:
                 pygame.quit()
             if event.type == pygame.KEYDOWN:
-                # STILL WORKING HERE
+                # STILL WORKING HERE ----------------------------------------------------
                 self.bullet_x = self.player_x
                 if event.key == pygame.K_SPACE:
                     self.bullet_state = 'shoot'
