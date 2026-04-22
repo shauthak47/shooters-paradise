@@ -30,7 +30,7 @@ class DemoGame:
         self.enemy_height = 60
         self.enemy_x = random.randint(100, 1100)
         self.enemy_y = random.randint(50, 400)
-        self.enemy_speed = 6
+        self.enemy_speed = 7
         self.enemy_state = 'on screen'
 
         self.bullet_x = 0
@@ -47,22 +47,27 @@ class DemoGame:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
-            elif self.lives == 0:
-                break
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_SPACE:
                     if self.bullet_state == 'reloaded':
                         self.bullet_x = self.player_x
                         self.shoot_bullet()
+
+        #Draws our score and live counters
         text_font = pygame.font.SysFont(None, 40)
-        image = pygame.font.Font.render(text_font, 'Score ' + str(self.score), False, 'White')
-        self.screen.blit(image, (0, 775))
+        score = pygame.font.Font.render(text_font, 'Score ' + str(self.score), False, 'White')
+        self.screen.blit(score, (0, 775))
+        lives = pygame.font.Font.render(text_font, 'Lives ' + str(self.lives), False, 'White')
+        self.screen.blit(lives, (1100, 775))
+
+
         # Moves our character left and right using arrow keys
         keys = pygame.key.get_pressed()
         if keys[pygame.K_LEFT] and self.player_x > 0:
             self.player_x -= self.player_speed
         if keys[pygame.K_RIGHT] and self.player_x < self.width - self.player_width:
             self.player_x += self.player_speed
+
         # shoots bullet
         if self.bullet_state == 'shoot':
             self.shoot_bullet()
@@ -81,8 +86,9 @@ class DemoGame:
                 self.enemy_y += 50
                 self.enemy_speed = self.enemy_speed * -1
             elif self.enemy_y > 800:
-                #working here
+                # working here
                 self.enemy_state = 'off screen'
+                self.lives -= 1
                 self.enemy_y = random.randint(50, 400)
                 self.enemy_x = random.randint(100, 1100)
                 self.enemy_state = 'on screen'
@@ -90,8 +96,11 @@ class DemoGame:
         self.enemy_x += self.enemy_speed
         self.draw_enemy()
 
-        #Still working here
-        self.collision()
+        # Still working here
+        collision = self.collision()
+        if collision:
+            self.enemy_x = random.randint(100, 1100)
+            self.enemy_y = random.randint(50, 400)
         print(self.lives)
         pygame.display.flip()
 
@@ -107,30 +116,34 @@ class DemoGame:
 
     def collision(self):
         distance = math.sqrt(((self.enemy_x - self.bullet_x) ** 2) + ((self.enemy_y - self.bullet_y) ** 2))
-        if distance < 27:
+        if distance < 27 and self.enemy_y < self.player_y - 40:
             self.bullet_state = 'reloaded'
             self.bullet_y = self.player_y
-            #Still working here
+            # Still working here
             self.score += 1
-            self.enemy_y = random.randint(50, 400)
-            self.enemy_x = random.randint(100, 1100)
-            self.draw_enemy()
             return True
         else:
             return False
 
     def game_over(self):
         self.screen.fill((0, 0, 0))
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
         game_over_font = pygame.font.SysFont(None, 100)
         image = pygame.font.Font.render(game_over_font, 'GAME OVER', False, 'White')
-        self.screen.blit(image, (600, 400))
+        self.screen.blit(image, (400, 400))
+        pygame.display.flip()
+
     def run(self):
         while True:
             self.loop()
+            if self.lives == 0:
+                break
+        while True:
+            self.game_over()
 
 
 if __name__ == '__main__':
     game = DemoGame()
     game.run()
-    #game.game_over()
-
