@@ -41,18 +41,24 @@ class DemoGame:
 
         self.score = 0
 
+        self.shoot_sfx = pygame.mixer.Sound(r'C:\Users\Mzzpv\OneDrive\Desktop\cpsc250l\lab13-s26\SFX\freesound_community-shoot-1-81135.mp3')
+        self.collide_sfx = pygame.mixer.Sound(r'C:\Users\Mzzpv\OneDrive\Desktop\cpsc250l\lab13-s26\SFX\freesound_crunchpixstudio-explosion-408449.mp3')
     def loop(self):
         self.screen.fill((0, 0, 0))
         pygame.draw.rect(self.screen, (255, 255, 255),
                          (self.player_x, self.player_y, self.player_width, self.player_height))
-        for event in pygame.event.get():
+        for event in pygame.event.get() :
             if event.type == pygame.QUIT:
                 pygame.quit()
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_q:
+                    pygame.quit()
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_SPACE:
                     if self.bullet_state == 'reloaded':
                         self.bullet_x = self.player_x
                         self.shoot_bullet()
+                        self.shoot_sfx.play()
 
         #Draws our score and live counters
         text_font = pygame.font.SysFont(None, 40)
@@ -118,6 +124,7 @@ class DemoGame:
     def collision(self):
         distance = math.sqrt(((self.enemy_x - self.bullet_x) ** 2) + ((self.enemy_y - self.bullet_y) ** 2))
         if distance < 27 and self.enemy_y < self.player_y - 40:
+            self.collide_sfx.play()
             self.bullet_state = 'reloaded'
             self.bullet_y = self.player_y
             # Still working here
