@@ -8,6 +8,7 @@ from pygame.locals import *
 import random
 import time
 
+
 class DemoGame:
 
     def __init__(self):
@@ -41,13 +42,16 @@ class DemoGame:
 
         self.score = 0
 
-        self.shoot_sfx = pygame.mixer.Sound(r'C:\Users\Mzzpv\OneDrive\Desktop\cpsc250l\lab13-s26\SFX\freesound_community-shoot-1-81135.mp3')
-        self.collide_sfx = pygame.mixer.Sound(r'C:\Users\Mzzpv\OneDrive\Desktop\cpsc250l\lab13-s26\SFX\freesound_crunchpixstudio-explosion-408449.mp3')
+        self.shoot_sfx = pygame.mixer.Sound(
+            r'C:\Users\Mzzpv\OneDrive\Desktop\cpsc250l\lab13-s26\SFX\freesound_community-shoot-1-81135.mp3')
+        self.collide_sfx = pygame.mixer.Sound(
+            r'C:\Users\Mzzpv\OneDrive\Desktop\cpsc250l\lab13-s26\SFX\freesound_crunchpixstudio-explosion-408449.mp3')
+
     def loop(self):
         self.screen.fill((0, 0, 0))
         pygame.draw.rect(self.screen, (255, 255, 255),
                          (self.player_x, self.player_y, self.player_width, self.player_height))
-        for event in pygame.event.get() :
+        for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
             if event.type == pygame.KEYDOWN:
@@ -60,13 +64,12 @@ class DemoGame:
                         self.shoot_bullet()
                         self.shoot_sfx.play()
 
-        #Draws our score and live counters
+        # Draws our score and live counters
         text_font = pygame.font.SysFont(None, 40)
         score = pygame.font.Font.render(text_font, 'Score ' + str(self.score), False, 'White')
         self.screen.blit(score, (0, 775))
         lives = pygame.font.Font.render(text_font, 'Lives ' + str(self.lives), False, 'White')
         self.screen.blit(lives, (1100, 775))
-
 
         # Moves our character left and right using arrow keys
         keys = pygame.key.get_pressed()
@@ -138,14 +141,14 @@ class DemoGame:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
-            if event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_r:
-                    return False
+            # if event.type == pygame.KEYDOWN:
+            #     if event.key == pygame.K_r:
+            #         return False
         game_over_font = pygame.font.SysFont(None, 100)
         image = pygame.font.Font.render(game_over_font, 'GAME OVER', False, 'White')
         self.screen.blit(image, (400, 400))
         pygame.display.flip()
-        #-------------------------return True
+        # -------------------------return True
 
     def run(self):
         while True:
@@ -156,7 +159,7 @@ class DemoGame:
             #         print(self.game_over())
             #     # self.lives = 1
 
-                    #create button to restart game
+            # create button to restart game
 
 
 if __name__ == '__main__':
