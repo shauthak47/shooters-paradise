@@ -1,11 +1,12 @@
-from tkinter import font
+"""
+Sources used https://www.youtube.com/watch?v=8GF6O6vNXCc&list=PLhTjy8cBISEo3SzET7Fc3-b4miKWp41yX&pp=0gcJCbcEOCosWNin
+"""
 
 import pygame
 import math
 from pygame.locals import *
 import random
 import time
-
 
 class DemoGame:
 
@@ -30,7 +31,7 @@ class DemoGame:
         self.enemy_height = 60
         self.enemy_x = random.randint(100, 1100)
         self.enemy_y = random.randint(50, 400)
-        self.enemy_speed = 7
+        self.enemy_speed = 1.5
         self.enemy_state = 'on screen'
 
         self.bullet_x = 0
@@ -130,18 +131,25 @@ class DemoGame:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_r:
+                    return False
         game_over_font = pygame.font.SysFont(None, 100)
         image = pygame.font.Font.render(game_over_font, 'GAME OVER', False, 'White')
         self.screen.blit(image, (400, 400))
         pygame.display.flip()
+        #-------------------------return True
 
     def run(self):
         while True:
             self.loop()
-            if self.lives == 0:
-                break
-        while True:
-            self.game_over()
+            # if self.lives == 0:
+            #     while self.game_over():
+            #         self.game_over()
+            #         print(self.game_over())
+            #     # self.lives = 1
+
+                    #create button to restart game
 
 
 if __name__ == '__main__':
