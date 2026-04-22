@@ -30,7 +30,7 @@ class DemoGame:
         self.enemy_height = 60
         self.enemy_x = random.randint(100, 1100)
         self.enemy_y = random.randint(50, 400)
-        self.enemy_speed = 2
+        self.enemy_speed = 6
         self.enemy_state = 'on screen'
 
         self.bullet_x = 0
@@ -81,19 +81,18 @@ class DemoGame:
                 self.enemy_y += 50
                 self.enemy_speed = self.enemy_speed * -1
             elif self.enemy_y > 800:
+                #working here
                 self.enemy_state = 'off screen'
-                self.lives -= 1
                 self.enemy_y = random.randint(50, 400)
                 self.enemy_x = random.randint(100, 1100)
                 self.enemy_state = 'on screen'
-        else:
-            self.draw_enemy()
 
         self.enemy_x += self.enemy_speed
         self.draw_enemy()
 
+        #Still working here
         self.collision()
-
+        print(self.lives)
         pygame.display.flip()
 
     # Draws bullet
@@ -111,6 +110,7 @@ class DemoGame:
         if distance < 27:
             self.bullet_state = 'reloaded'
             self.bullet_y = self.player_y
+            #Still working here
             self.score += 1
             self.enemy_y = random.randint(50, 400)
             self.enemy_x = random.randint(100, 1100)
@@ -132,5 +132,5 @@ class DemoGame:
 if __name__ == '__main__':
     game = DemoGame()
     game.run()
-    game.game_over()
+    #game.game_over()
 
