@@ -26,7 +26,7 @@ class DemoGame:
         self.player_x = self.width // 2 - self.player_width // 2
         self.player_y = self.height - self.player_height - 10
         self.player_speed = 1
-        self.lives = 3
+        self.lives = 1
 
         self.enemy_width = 50
         self.enemy_height = 60
@@ -131,6 +131,7 @@ class DemoGame:
             self.bullet_y = self.player_y
             # Still working here
             self.score += 1
+            self.enemy_speed += .5
             return True
         else:
             return False
