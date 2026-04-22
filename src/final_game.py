@@ -111,7 +111,6 @@ class DemoGame:
         if collision:
             self.enemy_x = random.randint(100, 1100)
             self.enemy_y = random.randint(50, 400)
-        print(self.lives)
         pygame.display.flip()
 
     # Draws bullet
@@ -153,9 +152,9 @@ class DemoGame:
     def run(self):
         while True:
             self.loop()
-            # if self.lives == 0:
-            #     while self.game_over():
-            #         self.game_over()
+            if self.lives == 0:
+                while True:
+                    self.game_over()
             #         print(self.game_over())
             #     # self.lives = 1
 
