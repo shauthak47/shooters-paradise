@@ -7,6 +7,7 @@ import math
 from pygame.locals import *
 import random
 import time
+import os
 
 
 class DemoGame:
@@ -21,24 +22,28 @@ class DemoGame:
         pygame.display.set_caption("Shooter's Paradise")
         pygame.clock = pygame.time.Clock()
 
+        self.background = pygame.image.load(os.path.join('sfx','shooters_paradise_bg.jpg'))
+
         self.player_width = 50
         self.player_height = 60
         self.player_x = self.width // 2 - self.player_width // 2
         self.player_y = self.height - self.player_height - 10
-        self.player_speed = 1
+        self.player_speed = 10
         self.lives = 1
 
         self.enemy_width = 50
         self.enemy_height = 60
         self.enemy_x = random.randint(100, 1100)
         self.enemy_y = random.randint(50, 400)
-        self.enemy_speed = 1.5
+        self.enemy_speed = 8
         self.enemy_state = 'on screen'
 
         self.bullet_x = 0
         self.bullet_y = self.player_y
-        self.bullet_speed = 2
+        self.bullet_speed = 10
         self.bullet_state = 'reloaded'
+
+        self.fps = pygame.time.Clock()
 
         self.score = 0
 
@@ -48,9 +53,8 @@ class DemoGame:
             r'C:\Users\Mzzpv\OneDrive\Desktop\cpsc250l\lab13-s26\SFX\freesound_crunchpixstudio-explosion-408449.mp3')
 
     def loop(self):
-        self.screen.fill((0, 0, 0))
-        pygame.draw.rect(self.screen, (255, 255, 255),
-                         (self.player_x, self.player_y, self.player_width, self.player_height))
+        self.screen.blit(self.background,(0,0))
+        self.screen.blit(pygame.image.load(os.path.join('sfx','spaceship.png')), (self.player_x,self.player_y))
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
@@ -113,6 +117,9 @@ class DemoGame:
             self.enemy_y = random.randint(50, 400)
         pygame.display.flip()
 
+
+        self.fps.tick(60)
+
     # Draws bullet
     def shoot_bullet(self):
         self.bullet_state = 'shoot'
@@ -131,7 +138,7 @@ class DemoGame:
             self.bullet_y = self.player_y
             # Still working here
             self.score += 1
-            self.enemy_speed += .5
+            self.enemy_speed += 2
             return True
         else:
             return False
