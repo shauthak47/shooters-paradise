@@ -47,6 +47,7 @@ class DemoGame:
 
         self.score = 0
 
+
         self.shoot_sfx = pygame.mixer.Sound(
             r'C:\Users\Mzzpv\OneDrive\Desktop\cpsc250l\lab13-s26\SFX\freesound_community-shoot-1-81135.mp3')
         self.collide_sfx = pygame.mixer.Sound(
