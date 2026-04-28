@@ -109,7 +109,7 @@ class DemoGame:
         self.enemy_x += self.enemy_speed
         self.draw_enemy()
 
-        # Still working here
+        # Redraws our enemy in a random position if it is collided with
         collision = self.collision()
         if collision:
             self.enemy_x = random.randint(100, 1100)
@@ -125,7 +125,7 @@ class DemoGame:
 
     # Draws enemy
     def draw_enemy(self):
-        
+
         pygame.draw.rect(DemoGame.screen, (255, 0, 0),
                          (self.enemy_x, self.enemy_y, self.enemy_width, self.enemy_height))
 
@@ -133,16 +133,15 @@ class DemoGame:
         distance = math.sqrt(((self.enemy_x - self.bullet_x) ** 2) + ((self.enemy_y - self.bullet_y) ** 2))
         if distance < 27 and self.enemy_y < self.player_y - 40:
             self.collide_sfx.play()
+            # After colliding with enemy it sets the bullet back to reloaded and adds 1 to the score
             self.bullet_state = 'reloaded'
             self.bullet_y = self.player_y
-            # Still working here
             self.score += 1
-            print(self.enemy_speed)
+            # Ensures that our enemy speed is always getting faster
             if self.enemy_speed < 0:
                 self.enemy_speed -= 3
             else:
                 self.enemy_speed += 3
-            print(self.enemy_speed)
             return True
         else:
             return False
