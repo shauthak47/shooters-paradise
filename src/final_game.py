@@ -31,7 +31,7 @@ class DemoGame:
         self.player_height = 60
         self.player_x = self.width // 2 - self.player_width // 2
         self.player_y = self.height - self.player_height - 10
-        self.player_speed = 2
+        self.player_speed = 9
         self.lives = 0
 
         self.enemy_width = 50
@@ -147,38 +147,37 @@ class DemoGame:
             return True
         else:
             return False
-
-    def game_over(self):
-        DemoGame.screen.fill((0, 0, 0))
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                pygame.quit()
-            if event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_r:
-                    return False
-                if event.key == pygame.K_q:
-                    quit()
-        # Draws game over screen and continues to do so until user pushes corresponding key
-        game_over_font = pygame.font.SysFont(None, 100)
-        image_1 = pygame.font.Font.render(game_over_font, 'GAME OVER', False, 'White')
-        image_2 = pygame.font.Font.render(game_over_font, 'PRESS R TO RESTART', False, 'White')
-        image_3 = pygame.font.Font.render(game_over_font, 'PRESS Q TO QUIT', False, 'White')
-        DemoGame.screen.blit(image_1, (380, 225))
-        DemoGame.screen.blit(image_2, (220, 325))
-        DemoGame.screen.blit(image_3, (287, 425))
-        pygame.display.flip()
-        return True
-
     def run(self):
         # Continues to run loop until lives are at 0, then waits for game_over to return false or quit
         # If the player restarts, then it resets the lives and breaks the game_over loop
         while True:
             self.loop()
             if self.lives == 0:
-                while self.game_over():
-                    self.game_over()
+                while game_over():
+                    game_over()
                 self.lives = 3
 
+def game_over():
+    #Displays game over screen
+    DemoGame.screen.fill((0, 0, 0))
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            pygame.quit()
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_r:
+                return False
+            if event.key == pygame.K_q:
+                quit()
+    # Draws game over screen and continues to do so until user pushes corresponding key
+    game_over_font = pygame.font.SysFont(None, 100)
+    image_1 = pygame.font.Font.render(game_over_font, 'GAME OVER', False, 'White')
+    image_2 = pygame.font.Font.render(game_over_font, 'PRESS R TO RESTART', False, 'White')
+    image_3 = pygame.font.Font.render(game_over_font, 'PRESS Q TO QUIT', False, 'White')
+    DemoGame.screen.blit(image_1, (380, 225))
+    DemoGame.screen.blit(image_2, (220, 325))
+    DemoGame.screen.blit(image_3, (287, 425))
+    pygame.display.flip()
+    return True
 
 if __name__ == '__main__':
     game = DemoGame()
