@@ -92,8 +92,8 @@ class DemoGame:
             self.bullet_y = self.player_y
             self.bullet_state = 'reloaded'
 
-        #Enemy movement, checks using the dimensions of the screen then
-        #flips the sign of the enemy speed to reverse movement
+        # Enemy movement, checks using the dimensions of the screen then
+        # flips the sign of the enemy speed to reverse movement
         if self.enemy_state == 'on screen':
             if self.enemy_x <= 5 and self.enemy_y <= 800:
                 self.enemy_y += 50
@@ -147,6 +147,7 @@ class DemoGame:
             return True
         else:
             return False
+
     def run(self):
         # Continues to run loop until lives are at 0, then waits for game_over to return false or quit
         # If the player restarts, then it resets the lives and breaks the game_over loop
@@ -157,8 +158,9 @@ class DemoGame:
                     game_over()
                 self.lives = 3
 
+
 def game_over():
-    #Displays game over screen
+    # Displays game over screen
     DemoGame.screen.fill((0, 0, 0))
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -178,6 +180,7 @@ def game_over():
     DemoGame.screen.blit(image_3, (287, 425))
     pygame.display.flip()
     return True
+
 
 if __name__ == '__main__':
     game = DemoGame()
