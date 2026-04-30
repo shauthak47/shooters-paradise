@@ -1,5 +1,6 @@
 """
-Sources used https://www.youtube.com/watch?v=8GF6O6vNXCc&list=PLhTjy8cBISEo3SzET7Fc3-b4miKWp41yX&pp=0gcJCbcEOCosWNin
+Source used https://www.youtube.com/watch?v=8GF6O6vNXCc&list=PLhTjy8cBISEo3SzET7Fc3-b4miKWp41yX&pp=0gcJCbcEOCosWNin
+Working together with Colin Skwirut
 """
 
 import pygame
@@ -85,12 +86,14 @@ class DemoGame:
         if self.bullet_state == 'shoot':
             self.shoot_bullet()
             self.bullet_y -= self.bullet_speed
-        # Once the bullet hits the end of our game it resets to allow the user to shoot multiple bullets
+        # Once the bullet hits the end of our game it resets to allow the user to
+        # shoot multiple bullets by changing the bullet state
         if self.bullet_y < 0:
             self.bullet_y = self.player_y
             self.bullet_state = 'reloaded'
 
-        # Beginning for loop of our enemy, currently only moves from top to bottom of screen
+        #Enemy movement, checks using the dimensions of the screen then
+        #flips the sign of the enemy speed to reverse movement
         if self.enemy_state == 'on screen':
             if self.enemy_x <= 5 and self.enemy_y <= 800:
                 self.enemy_y += 50
@@ -109,7 +112,7 @@ class DemoGame:
         self.enemy_x += self.enemy_speed
         self.draw_enemy()
 
-        # Redraws our enemy in a random position if it is collided with
+        # Redraws our enemy in a random position if it is collided with by a bullet
         collision = self.collision()
         if collision:
             self.enemy_x = random.randint(100, 1100)
@@ -125,7 +128,6 @@ class DemoGame:
 
     # Draws enemy
     def draw_enemy(self):
-
         pygame.draw.rect(DemoGame.screen, (255, 0, 0),
                          (self.enemy_x, self.enemy_y, self.enemy_width, self.enemy_height))
 
@@ -156,7 +158,7 @@ class DemoGame:
                     return False
                 if event.key == pygame.K_q:
                     quit()
-
+        # Draws game over screen and continues to do so until user pushes corresponding key
         game_over_font = pygame.font.SysFont(None, 100)
         image_1 = pygame.font.Font.render(game_over_font, 'GAME OVER', False, 'White')
         image_2 = pygame.font.Font.render(game_over_font, 'PRESS R TO RESTART', False, 'White')
@@ -168,6 +170,8 @@ class DemoGame:
         return True
 
     def run(self):
+        # Continues to run loop until lives are at 0, then waits for game_over to return false or quit
+        # If the player restarts, then it resets the lives and breaks the game_over loop
         while True:
             self.loop()
             if self.lives == 0:
