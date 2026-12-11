@@ -1,91 +1,47 @@
-# Lab 13 – PyGame Game Development
+# Shooter's Paradise
 
-## Collaboration
+Shooter's Paradise is a single-player arcade game built with Python and Pygame for CPSC 250L. Move your spaceship across the bottom of the screen and hit the enemy before it reaches the bottom. Each hit earns one point, respawns the enemy, and increases its speed. You can have one shot on screen at a time. Each round starts with one life.
 
-For this lab you may work independently or collaborate with others.
+## Run the game
 
-- You may discuss ideas, debug together, and help each other understand concepts.
-- You may share **small code snippets** (e.g., a few lines or a single function) to illustrate a specific fix or technique.
-- You may **not** share or replicate substantial portions of a game (e.g., full files, core game loops, or overall structure). Please ask your Lab TA if you have any questions about what constitutes as substantial.
-- Each student must design and implement their own game and submit their own code.
-- You must be able to clearly explain your implementation during your demo.
+From the repository root, install Pygame and launch the game. The project was verified with Python 3.13 and Pygame 2.6.1.
 
-If you collaborated, include a brief note listing collaborators and any significant help received.
----
+```sh
+python -m pip install -r requirements.txt
+python src/final_game.py
+```
 
-## Lab Directions
+| Control | Action |
+| --- | --- |
+| Left / Right arrows | Move the spaceship |
+| Space | Fire |
+| R | Start a new round from the game-over screen |
+| Q | Quit from the game-over screen |
+| Close window | Quit at any time |
 
-This lab is open-ended. You will build a complete game using the **PyGame** library. This builds on examples shown in lecture; a minimal example is provided in the `src/` folder to help you get started.
+## Project structure
 
-### Assignment
+| Path | What it contains |
+| --- | --- |
+| `src/final_game.py` | Launches the finished game. |
+| `src/shooters_paradise/game.py` | Owns the game loop, input, round state, scoring, and screen layout. |
+| `src/shooters_paradise/entities.py` | Defines the `Player`, `Enemy`, and `Projectile` objects. Each owns its screen position, movement, and drawing. |
+| `src/shooters_paradise/assets.py` | Loads sprites, backgrounds, and sounds once per launch using repository-relative paths. |
+| `SFX/` | Bundled artwork and audio. |
+| `src/demo_game.py` | Starter example provided for the lab. |
+| `LAB_ASSIGNMENT.md` | Original assignment and rubric. |
 
-Your assignment is to **create a working game using PyGame**, meeting at least the minimum viable product below.
+The `Game` object coordinates interactions between the entities. It checks whether the projectile and enemy rectangles overlap, updates the score and difficulty after a hit, and creates fresh entities when a round restarts.
 
-#### Minimum Viable Product (60%)
-1. The game window opens and displays a basic scene.
-2. The user can control an on-screen object (e.g., a player sprite) using keyboard input.
-3. There is at least one simple game mechanic (e.g., collision, scoring, timer, or movement constraint).
+## Suggested resume entry
 
-You are strongly encouraged to **be creative and build on this foundation**. Below are additional enhancements you can implement to earn a higher score.
+**Shooter's Paradise | Python, Pygame | CPSC 250L**
 
----
+- Co-developed a 2D arcade shooter featuring keyboard controls, projectile collisions, score tracking, and increasing enemy speed.
+- Refactored the game into player, enemy, and projectile classes, with a central game loop that manages input, round state, and restarts.
 
-## Rubric: Part 1 (this week, in-class)
+## Credits
 
-- **50 pts** – Participation and progress during lab  
-- **20 pts** – Game window launches with visible scene  
-- **20 pts** – Basic interaction (e.g., object moves with keypress)  
-- **10 pts** – At least one game mechanic implemented (collision, timer, boundary, etc.)
-
-> Demonstration is due **prior to next lab session**.
-
----
-
-## Rubric: Part 2 (next week, in-class)
-
-- **15 pts** – Presence and attentiveness during peer demonstrations  
-- **10 pts** – Code style and instructor evaluation  
-- **25 pts** – Fully functional game (start, play, end/game-over or win condition)  
-- **12 pts** – In-class demonstration of your game  
-  - Describe gameplay and features  
-  - Show working MVP
-
-> A minimal functional game with good effort yields a **passing grade (62%)**.
-
----
-
-## Bonus Features (up to +50 pts)
-
-You may implement **any combination** of the following features to improve your score:
-
-- +10 – Background music or sound effects  
-- +10 – Score tracking with on-screen display  
-- +10 – Multiple levels or increasing difficulty  
-- +10 – Game-over and restart functionality  
-- +10 – Sprite animation (e.g., player walks)  
-- +10 – Collision detection with multiple objects  
-- +10 – Title screen or menu with start button  
-- +10 – High score saved to file  
-- +10 – Custom graphics or sprite art  
-- +10 – Instructor discretion for exceptional work
-
----
-
-## Tips
-
-- This lab is designed to encourage creativity and problem solving.
-- You will likely need to look up PyGame-specific documentation:  
-  [https://www.pygame.org/docs/](https://www.pygame.org/docs/)
-- Do not be afraid to experiment with code or explore tutorials online.
-
----
-
-## Presentation
-
-You must present your game briefly in class next week to receive a grade for Lab 13.  
-Even if incomplete, show your progress and explain your game’s design.
-
----
-
-**© 2026 Christopher Newport University. All rights reserved.**  
-For use by students enrolled in CPSC 250L. Do not share outside the internal `student-gitlab.sec` server.
+- Original game collaboration with Colin Skwirut.
+- The original implementation referenced the [Pygame tutorial series](https://www.youtube.com/watch?v=8GF6O6vNXCc&list=PLhTjy8cBISEo3SzET7Fc3-b4miKWp41yX).
+- Bundled sound effects are from Freesound. The shot is by community (81135), and the explosion is by crunchpixstudio (408449).
